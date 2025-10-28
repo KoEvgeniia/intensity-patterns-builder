@@ -1,12 +1,22 @@
 package ru.liga.intensitypatterns.model.role;
 
 import ru.liga.intensitypatterns.model.Application;
+import ru.liga.intensitypatterns.model.ApplicationStatus;
 
-public interface Approver {
+public abstract class Approver {
+    abstract protected void sign(Application application);
 
-    void review(Application application);
+    public final void approveProcess(Application application) {
+        review(application);
+        approve(application);
+        sign(application);
+    }
 
-    void approve(Application application);
+    private void review(Application application) {
+        application.setStatus(ApplicationStatus.PROCESSING);
+    }
 
-    void sign(Application application);
+    private void approve(Application application) {
+        application.setStatus(ApplicationStatus.APPROVED);
+    }
 }

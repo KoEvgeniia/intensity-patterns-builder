@@ -21,22 +21,71 @@ public class Application {
     private Double rate;
     private Double eir;
 
-    public Application(String name, Client client, BigDecimal creditAmount, Integer creditTerm, String product, ApplicationStatus status, String approvedBy, String creditPurpose, Double rate, Double eir) {
-        assert name != null;
-        assert client != null;
-        assert creditAmount != null;
-        assert creditTerm != null;
+    public Application(Builder builder) {
+        this.name = builder.name;
+        this.client = builder.client;
+        this.creditAmount = builder.creditAmount;
+        this.creditTerm = builder.creditTerm;
+        this.product = builder.product;
+        this.status = builder.status;
+        this.approvedBy = builder.approvedBy;
+        this.creditPurpose = builder.creditPurpose;
+        this.rate = builder.rate;
+        this.eir = builder.eir;
+    }
 
-        this.name = name;
-        this.client = client;
-        this.creditAmount = creditAmount;
-        this.creditTerm = creditTerm;
-        this.product = product;
-        this.status = status;
-        this.approvedBy = approvedBy;
-        this.creditPurpose = creditPurpose;
-        this.rate = rate;
-        this.eir = eir;
+    public static class Builder {
+        private final String name;
+        private final Client client;
+        private final BigDecimal creditAmount;
+        private final Integer creditTerm;
+        private String product;
+        private ApplicationStatus status;
+        private String approvedBy;
+        private String creditPurpose;
+        private Double rate;
+        private Double eir;
+
+        public Builder(String name, Client client, BigDecimal creditAmount, Integer creditTerm) {
+            this.name = name;
+            this.client = client;
+            this.creditAmount = creditAmount;
+            this.creditTerm = creditTerm;
+        }
+
+        public Builder setProduct(String product) {
+            this.product = product;
+            return this;
+        }
+
+        public Builder setStatus(ApplicationStatus status) {
+            this.status = status;
+            return this;
+        }
+
+        public Builder setApprovedBy(String approvedBy) {
+            this.approvedBy = approvedBy;
+            return this;
+        }
+
+        public Builder setCreditPurpose(String creditPurpose) {
+            this.creditPurpose = creditPurpose;
+            return this;
+        }
+
+        public Builder setRate(Double rate) {
+            this.rate = rate;
+            return this;
+        }
+
+        public Builder setEir(Double eir) {
+            this.eir = eir;
+            return this;
+        }
+
+        public Application build() {
+            return new Application(this);
+        }
     }
 
     @Override
