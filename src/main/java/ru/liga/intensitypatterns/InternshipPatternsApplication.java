@@ -6,9 +6,7 @@ import ru.liga.intensitypatterns.model.ApplicationStatus;
 import ru.liga.intensitypatterns.model.Client;
 import ru.liga.intensitypatterns.model.ScoringResult;
 import ru.liga.intensitypatterns.model.ScoringResultType;
-import ru.liga.intensitypatterns.service.ApplicationService;
-import ru.liga.intensitypatterns.service.ScoringService;
-import ru.liga.intensitypatterns.service.ScoringServiceImpl;
+import ru.liga.intensitypatterns.service.*;
 
 import java.io.PrintStream;
 import java.math.BigDecimal;
@@ -29,7 +27,9 @@ public class InternshipPatternsApplication {
         );
         applicationService.sendOnApprove(application);
 
-        ScoringService scoringService = new ScoringServiceImpl();
+        ScoringService scoringService = new ScoringServiceProcessTime(
+                                            new ScoringServiceProcessLog(
+                                                    new ScoringServiceProxyImpl()));
         ScoringResult result = scoringService.getScoringResult(application);
         ScoringResult result2 = scoringService.getScoringResult(application);
         ScoringResult result3 = scoringService.getScoringResult(application);
